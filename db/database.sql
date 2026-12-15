@@ -231,4 +231,3 @@ UPDATE veicoli SET stato_attuale = 'ACCETTATO' WHERE targa = 'GF666FF';
 UPDATE veicoli SET stato_attuale = 'IN_LAVORAZIONE', data_inizio_lavorazione = '2026-12-02 09:00:00+01' WHERE targa = 'GF666FF';
 UPDATE veicoli SET stato_attuale = 'PRONTO', data_fine_lavorazione = '2026-12-04 16:00:00+01' WHERE targa = 'GF666FF';
 UPDATE veicoli SET stato_attuale = 'RITIRATO', data_consegna = '2026-12-06 10:30:00+01' WHERE targa = 'GF666FF';
-```[cite: 2]
