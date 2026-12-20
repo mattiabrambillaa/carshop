@@ -5,11 +5,13 @@ import jakarta.enterprise.context.ApplicationScoped;
 import persistance.entity.Proprietario;
 
 import java.util.List;
+import java.util.Optional;
 
 @ApplicationScoped
 public class ProprietarioRepository implements PanacheRepositoryBase<Proprietario, Integer> {
 
-    public List<Object[]> findAllOrdinati() {
+    @SuppressWarnings("unchecked")
+    public List<Proprietario> findAllOrdinati() {
         String sql = """
         SELECT
             id,
@@ -25,11 +27,11 @@ public class ProprietarioRepository implements PanacheRepositoryBase<Proprietari
         """;
 
         return getEntityManager()
-                .createNativeQuery(sql, Object[].class)
+                .createNativeQuery(sql, Proprietario.class)
                 .getResultList();
     }
 
-    public List<Object[]> findByCodiceFiscale(String codiceFiscale) {
+    public Optional<Proprietario> findByCodiceFiscale(String codiceFiscale) {
         String sql = """
         SELECT
             id,
@@ -44,10 +46,12 @@ public class ProprietarioRepository implements PanacheRepositoryBase<Proprietari
         WHERE UPPER(codice_fiscale) = UPPER(:codiceFiscale)
         """;
 
-        return getEntityManager()
-                .createNativeQuery(sql, Object[].class)
+        List<Proprietario> risultati = getEntityManager()
+                .createNativeQuery(sql, Proprietario.class)
                 .setParameter("codiceFiscale", codiceFiscale)
                 .getResultList();
+
+        return risultati.stream().findFirst();
     }
 
     public Long countProprietari() {
