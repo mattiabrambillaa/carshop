@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuovo ingresso</title>
+    <link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header>
+    <strong>Officina</strong>
+    <a href="/">Home</a>
+    <a href="/presenti">Presenti</a>
+    <a href="/nuovo-ingresso">Nuovo ingresso</a>
+    <a href="/storico">Storico</a>
+    <a href="/giorno">Giorno</a>
+    <a href="/export/presenti.csv">Esporta Excel</a>
+</header>
+<main>
+    <h1>Registra nuovo ingresso</h1>
+
+    {#if errore}
+        <div class="alert-err">{errore}</div>
+    {/if}
+
+    <form class="stack" method="post" action="/nuovo-ingresso">
+        <label>Proprietario
+            <select name="proprietarioId" required>
+                <option value="">-- Seleziona --</option>
+                {#for p in proprietari}
+                    <option value="{p.id}">{p.cognome} {p.nome} ({p.codiceFiscale})</option>
+                {/for}
+            </select>
+        </label>
+        <label>Targa <input type="text" name="targa" maxlength="15" required></label>
+        <label>Marca <input type="text" name="marca" required></label>
+        <label>Modello <input type="text" name="modello" required></label>
+        <label>Anno immatricolazione <input type="number" name="annoImmatricolazione" min="1900" max="2027" required></label>
+        <label>Numero telaio <input type="text" name="numeroTelaio"></label>
+        <label>Alimentazione <input type="text" name="alimentazione"></label>
+        <label>Chilometraggio <input type="number" name="chilometraggio" min="0" required></label>
+        <label>Descrizione problema <textarea name="descrizioneProblema" rows="3"></textarea></label>
+        <button type="submit">Salva ingresso</button>
+    </form>
+</main>
+</body>
+</html>

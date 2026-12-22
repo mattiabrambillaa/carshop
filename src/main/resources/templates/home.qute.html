@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Officina - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <strong>Officina</strong>
+    <a href="/">Home</a>
+    <a href="/presenti">Presenti</a>
+    <a href="/nuovo-ingresso">Nuovo ingresso</a>
+    <a href="/storico">Storico</a>
+    <a href="/giorno">Giorno</a>
+    <a href="/export/presenti.csv">Esporta Excel</a>
+</header>
+<main>
+    <h1>Riepilogo officina</h1>
+    <div class="cards">
+        <div class="card">
+            <div>Proprietari</div>
+            <div class="num">{totaleProprietari}</div>
+        </div>
+        <div class="card">
+            <div>Veicoli presenti</div>
+            <div class="num">{presentiInOfficina}</div>
+        </div>
+        <div class="card">
+            <div>Movimenti storico</div>
+            <div class="num">{totaleStorico}</div>
+        </div>
+    </div>
+    <a class="btn" href="/nuovo-ingresso">Registra nuovo ingresso</a>
+    <a class="btn" href="/presenti">Vedi veicoli presenti</a>
+</main>
+</body>
+</html>

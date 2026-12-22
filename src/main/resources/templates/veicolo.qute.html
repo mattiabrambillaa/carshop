@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dettaglio veicolo</title>
+    <link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header>
+    <strong>Officina</strong>
+    <a href="/">Home</a>
+    <a href="/presenti">Presenti</a>
+    <a href="/nuovo-ingresso">Nuovo ingresso</a>
+    <a href="/storico">Storico</a>
+    <a href="/giorno">Giorno</a>
+    <a href="/export/presenti.csv">Esporta Excel</a>
+</header>
+<main>
+    <h1>{veicolo.targa} — {veicolo.marca} {veicolo.modello}</h1>
+    <div class="card">
+        <p><strong>Stato attuale:</strong> {veicolo.statoAttuale}</p>
+        <p><strong>Proprietario:</strong> {veicolo.proprietario.nome} {veicolo.proprietario.cognome}, {veicolo.proprietario.telefono}</p>
+        <p><strong>Anno:</strong> {veicolo.annoImmatricolazione}</p>
+        <p><strong>Telaio:</strong> {veicolo.numeroTelaio}</p>
+        <p><strong>Alimentazione:</strong> {veicolo.alimentazione}</p>
+        <p><strong>Km:</strong> {veicolo.chilometraggio}</p>
+        <p><strong>Problema:</strong> {veicolo.descrizioneProblema}</p>
+        <a class="btn" href="/veicoli/{veicolo.id}/modifica-ingresso">Aggiorna stato</a>
+    </div>
+
+    <h2>Storico lavorazioni</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Da</th>
+            <th>A</th>
+            <th>Note</th>
+        </tr>
+        </thead>
+        <tbody>
+        {#for s in storico}
+            <tr>
+                <td>{s.dataCambio.format('dd/MM/yyyy HH:mm')}</td>
+                <td>{s.statoPrecedente}</td>
+                <td>{s.nuovoStato}</td>
+                <td>{s.note}</td>
+            </tr>
+        {#else}
+            <tr><td colspan="4">Nessun cambio stato registrato.</td></tr>
+        {/for}
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
