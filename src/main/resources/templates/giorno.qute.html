@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Veicoli per giorno</title>
+    <link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header>
+    <strong>Officina</strong>
+    <a href="/">Home</a>
+    <a href="/presenti">Presenti</a>
+    <a href="/nuovo-ingresso">Nuovo ingresso</a>
+    <a href="/storico">Storico</a>
+    <a href="/giorno">Giorno</a>
+    <a href="/export/presenti.csv">Esporta Excel</a>
+</header>
+<main>
+    <h1>Veicoli in officina il {giorno.format('dd/MM/yyyy')}</h1>
+
+    <form class="inline" method="get" action="/giorno">
+        <input type="date" name="data" value="{giorno}" required>
+        <button type="submit">Cerca</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Targa</th>
+            <th>Veicolo</th>
+            <th>Proprietario</th>
+            <th>Stato attuale</th>
+            <th>Ingresso</th>
+            <th>Inizio lavorazione</th>
+            <th>Fine lavorazione</th>
+            <th>Ritiro</th>
+            <th>Azioni</th>
+        </tr>
+        </thead>
+        <tbody>
+        {#for v in veicoli}
+            <tr>
+                <td>{v.targa}</td>
+                <td>{v.marca} {v.modello}</td>
+                <td>{v.proprietario.nome} {v.proprietario.cognome}<br>{v.proprietario.telefono}</td>
+                <td>{v.statoAttuale}</td>
+                <td>{#if v.dataIngresso}{v.dataIngresso.format('dd/MM/yyyy HH:mm')}{/if}</td>
+                <td>{#if v.dataInizioLavorazione}{v.dataInizioLavorazione.format('dd/MM/yyyy HH:mm')}{/if}</td>
+                <td>{#if v.dataFineLavorazione}{v.dataFineLavorazione.format('dd/MM/yyyy HH:mm')}{/if}</td>
+                <td>{#if v.dataConsegna}{v.dataConsegna.format('dd/MM/yyyy HH:mm')}{/if}</td>
+                <td>
+                    <a href="/veicoli/{v.id}">Dettaglio</a>
+                </td>
+            </tr>
+        {#else}
+            <tr><td colspan="9">Nessun veicolo trovato.</td></tr>
+        {/for}
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
